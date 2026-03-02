@@ -4,6 +4,8 @@ A scientific data analysis toolbox for importing, processing, and visualizing ma
 
 **No external toolboxes required** -- uses MATLAB built-ins only. Requires **R2021b+** for named arguments.
 
+A fully python based version is under development.
+
 ---
 
 ## Quick Start
