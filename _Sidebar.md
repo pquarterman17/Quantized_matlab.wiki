@@ -7,11 +7,20 @@
 - [[Auto-Detection]]
 - [[Parser Reference]]
 - [[Unified Data Struct]]
+- [[SIMS Guide]]
+- [[Neutron Data Guide]]
 
-**Interactive GUI**
+**DataPlotter GUI**
 - [[GUI Overview]]
 - [[Corrections & Analysis]]
 - [[Peak Fitting]]
+- [[Advanced Figure Builder]]
+
+**EM Image Viewer**
+- [[EM Image Viewer]]
+
+**Materials Calculator**
+- [[Materials Calculator]]
 
 **Processing**
 - [[Utilities Reference]]
@@ -22,9 +31,6 @@
 - [[CSV Export]]
 - [[OriginPro Integration]]
 - [[HDF5 Export]]
-
-**Neutron**
-- [[Neutron Data Guide]]
 
 **Development**
 - [[Running Tests]]

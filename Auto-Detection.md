@@ -24,6 +24,9 @@ The second output `parserName` is a string like `'importQDVSM'` or `'importCSV'`
 | `.pnr` | Extension match | `importNCNRPNR` |
 | `.datA`, `.datB`, `.datC`, `.datD` | Extension match | `importNCNRDat` |
 | `.dat` | Try `importQDVSM` first; on failure fall back to `importPPMS` | `importQDVSM` or `importPPMS` |
+| `.tif`, `.tiff` | Extension match | `importTIFF` |
+| `.dm3`, `.dm4` | Extension match | `importDM3` |
+| `.sims` | Extension match | `importSIMS` |
 
 ## Passing Options Through
 
@@ -42,7 +45,7 @@ data = parser.importAuto('scan.xrdml', 'Intensity', 'counts');
 If no parser matches the extension, `importAuto` throws:
 ```
 No parser for extension ".xyz".
-Supported: .raw  .xrdml  .xlsx/.xls/.xlsm  .csv/.tsv/.txt  .refl  .pnr  .datA/B/C/D  .dat
+Supported: .raw  .xrdml  .xlsx/.xls/.xlsm  .csv/.tsv/.txt  .refl  .pnr  .datA/B/C/D  .dat  .tif/.tiff  .dm3/.dm4  .sims
 ```
 
 ## Examples

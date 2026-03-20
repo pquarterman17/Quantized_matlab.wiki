@@ -46,6 +46,43 @@ data.metadata.parserSpecific.intensity      % scaling factor
 data.metadata.parserSpecific.background     % background level
 ```
 
+### 2D area-detector extension (`importXRDML` only)
+
+When a PANalytical XRDML file contains multi-frame area-detector data, `data.metadata.parserSpecific` gains additional fields:
+
+```matlab
+data.metadata.parserSpecific.is2D           % logical — true for area-detector files, false for 1D
+
+% 2D map struct (only present when is2D == true)
+map = data.metadata.parserSpecific.map2D;
+map.intensity   % [N×M] double — N Omega frames × M detector pixels (cps or counts)
+map.axis1       % [N×1] scanned motor positions (e.g. Omega, deg)
+map.axis1Name   % string — motor name (e.g. 'Omega')
+map.axis1Unit   % string — motor unit (e.g. 'deg')
+map.axis2       % [1×M] detector strip positions (2Theta, deg)
+map.axis2Name   % string — detector axis name (e.g. '2Theta')
+map.axis2Unit   % string — detector axis unit (e.g. 'deg')
+map.Qx          % [N×M] double — reciprocal-space Qx grid (Å⁻¹); present when wavelength available
+map.Qz          % [N×M] double — reciprocal-space Qz grid (Å⁻¹); present when wavelength available
+
+% 1D fallback: data.time / data.values hold the integrated profile sum(intensity, 1)'
+```
+
+### EM image extension (`importTIFF`, `importDM3`, `importRawImage`)
+
+EM image parsers store pixel data and calibration in `data.metadata.parserSpecific.imageData`:
+
+```matlab
+img = data.metadata.parserSpecific.imageData;
+img.pixels      % [H×W] or [H×W×3] numeric array — raw pixel intensities
+img.pixelSize   % scalar — calibrated pixel size (NaN when unknown)
+img.pixelUnit   % string — calibration unit (e.g., 'nm', 'um', 'A')
+img.calibrated  % logical — true when instrument metadata provided a pixel size
+img.nFrames     % integer — number of frames (> 1 for multi-page TIFF stacks)
+```
+
+`data.time` and `data.values` hold a linearised summary (pixel index / mean row intensity) so that generic toolkit functions remain compatible, but image analysis should operate directly on `img.pixels`.
+
 ## Example: Accessing Data
 
 ```matlab

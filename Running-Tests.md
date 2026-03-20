@@ -1,12 +1,12 @@
 # Running Tests
 
-The toolkit includes a complete automated test suite with 11 suites covering all parsers, the GUI, and the batch XRD converter.
+The toolkit includes a complete automated test suite covering all parsers, GUI, EM tools, calculation modules, and the batch XRD converter.
 
 ## Quick Run
 
 ```matlab
 setupToolbox              % ensure path is set (run once)
-runAllTests               % run all 11 suites (~2 min)
+runAllTests               % run all suites (~2 min)
 ```
 
 ## runAllTests
@@ -14,22 +14,36 @@ runAllTests               % run all 11 suites (~2 min)
 The master runner at the project root handles group filtering, per-suite timing, and CI-friendly error propagation.
 
 ```matlab
-runAllTests                      % all 11 suites
-runAllTests(Group="parser")      % fast parser checks only (~5 s, no GUI)
-runAllTests(Group="batch")       % batch import + XRD converter
-runAllTests(Group="xrd2d")       % 2D area-detector parser + edge cases
-runAllTests(Group="gui")         % headless GUI API tests (~60 s)
+runAllTests                              % all suites
+runAllTests(Group="parser")              % fast parser checks only (~5 s, no GUI)
+runAllTests(Group="batch")               % batch import + XRD converter
+runAllTests(Group="xrd2d")               % 2D area-detector parser + edge cases
+runAllTests(Group="gui")                 % headless DataPlotter API tests (~60 s)
+runAllTests(Group="sims")                % SIMS depth profile parser
+runAllTests(Group="em")                  % EM image parsers + imaging utilities
+runAllTests(Group="emgui")               % headless emViewerGUI API tests
+runAllTests(Group="eds")                 % EDS multi-channel composite
+runAllTests(Group="xrayneutron")         % X-ray/Neutron calculation module
+runAllTests(Group="superconductor")      % superconductor calculation module
+runAllTests(Group="cif")                 % CIF parser and crystal cache
 ```
 
 ## Test Groups
 
 | Group | Command | Speed | What it covers |
 |-------|---------|-------|----------------|
-| `parser` | `runAllTests(Group="parser")` | Fast (~5 s) | All parsers, importAuto dispatch, edge cases, CSV round-trip |
-| `batch` | `runAllTests(Group="batch")` | Fast (~10 s) | batchImport, batchConvertXRD, XRD converter edge cases |
-| `xrd2d` | `runAllTests(Group="xrd2d")` | Fast (~10 s) | 2D XRDML parser, Q-space, shapes, cuts, session round-trip |
-| `gui` | `runAllTests(Group="gui")` | Medium (~60 s) | GUI API: load, correct, peaks, session, 2D map, colormaps |
-| `all` | `runAllTests` | Medium (~2 min) | Everything above, in order |
+| `parser` | `runAllTests(Group="parser")` | Fast (~5 s) | All parsers, importAuto, edge cases, round-trip |
+| `batch` | `runAllTests(Group="batch")` | Fast (~10 s) | batchImport, batchConvertXRD |
+| `xrd2d` | `runAllTests(Group="xrd2d")` | Fast (~10 s) | 2D XRDML parser + edge cases |
+| `gui` | `runAllTests(Group="gui")` | Medium (~60 s) | Headless DataPlotter API tests |
+| `sims` | `runAllTests(Group="sims")` | Fast | SIMS depth profile parser |
+| `em` | `runAllTests(Group="em")` | Fast | EM image parsers + imaging utilities |
+| `emgui` | `runAllTests(Group="emgui")` | Medium | Headless emViewerGUI API tests |
+| `eds` | `runAllTests(Group="eds")` | Fast | EDS multi-channel composite |
+| `xrayneutron` | `runAllTests(Group="xrayneutron")` | Fast | X-ray/Neutron calc module |
+| `superconductor` | `runAllTests(Group="superconductor")` | Fast | Superconductor calc module |
+| `cif` | `runAllTests(Group="cif")` | Fast | CIF parser and crystal cache |
+| `all` | `runAllTests` | ~2 min | Everything |
 
 ## Individual Suites
 
@@ -43,10 +57,18 @@ run tests/test_data_roundtrip        % CSV export round-trip: import → write �
 run tests/test_batch_processing      % batchImport + batchConvertXRD integration
 run tests/test_batch_xrd_converter   % XRD converter edge cases
 run tests/test_xrdml_2d              % 2D XRDML: is2D detection, matrix shape, Q-space
-run tests/test_xrdml_2d_edge         % edge cases: minimal/large grids, cuts, session
-run tests/test_gui_harness           % GUI API: load, correct, peak-find, undo, session
-run tests/test_gui_2d                % GUI 2D map: plot types, H-cut, V-cut, multi-cut
-run tests/test_gui_phase4            % GUI: Q-space toggle, contour levels, colormap
+run tests/test_xrdml_2d_edge         % edge cases: missing wavelength, malformed XML, single-frame
+run tests/test_gui_harness           % DataPlotter API: load, correct, peak-find, undo, session
+run tests/test_gui_2d                % DataPlotter 2D map: plot types, H-cut, V-cut, multi-cut
+run tests/test_gui_phase4            % DataPlotter phase-4 features: annotations, Y2, waterfall, session
+run tests/test_sims_parser           % SIMS depth profile parser (synthetic data)
+run tests/test_em_parsers            % EM image parsers: importTIFF + importRawImage + importDM3
+run tests/test_imaging_utils         % imaging utilities: contrast, filter, FFT, profile
+run tests/test_em_gui_harness        % emViewerGUI API tests (requires display)
+run tests/test_eds_composite         % EDS multi-channel composite mode (10 tests)
+run tests/test_calc_xrayneutron      % X-ray/Neutron calculation module
+run tests/test_superconductor        % superconductor calculation module
+run tests/test_cif_parser            % CIF parser and crystal cache
 ```
 
 ## Suite Reference
@@ -58,12 +80,20 @@ run tests/test_gui_phase4            % GUI: Q-space toggle, contour levels, colo
 | `test_parsers_edge_cases.m` | parser | Error handling: empty files, truncated binaries, missing files |
 | `test_data_roundtrip.m` | parser | CSV export round-trip: import → writeXRDcsv → re-import → compare |
 | `test_batch_processing.m` | batch | `batchImport` and `batchConvertXRD` integration tests |
-| `test_batch_xrd_converter.m` | batch | `xrdConvertGUI` and batch XRD converter edge cases |
+| `test_batch_xrd_converter.m` | batch | XRD converter edge cases |
 | `test_xrdml_2d.m` | xrd2d | 2D XRDML parser: is2D detection, matrix shape, Q-space, backward compat |
-| `test_xrdml_2d_edge.m` | xrd2d | Edge cases: minimal/large/asymmetric grids, zero BG, boundary cuts, session |
-| `test_gui_harness.m` | gui | GUI programmatic API: load, correct, peak-find, undo, session save/load |
-| `test_gui_2d.m` | gui | GUI 2D map: load, plot types, H-cut, V-cut, multi-cut accumulation |
-| `test_gui_phase4.m` | gui | GUI Phase 4: Q-space toggle, contour levels, colormap, mixed 1D+2D |
+| `test_xrdml_2d_edge.m` | xrd2d | Edge cases: minimal/large/asymmetric grids, missing wavelength, malformed XML |
+| `test_gui_harness.m` | gui | DataPlotter programmatic API: load, correct, peak-find, undo, session save/load |
+| `test_gui_2d.m` | gui | DataPlotter 2D map: load, plot types, H-cut, V-cut, multi-cut accumulation |
+| `test_gui_phase4.m` | gui | DataPlotter phase-4: annotations, Y2 axis, waterfall, session round-trip |
+| `test_sims_parser.m` | sims | SIMS depth profile parser with synthetic paired and shared-depth data |
+| `test_em_parsers.m` | em | EM image parsers: importTIFF, importRawImage, importDM3 (synthetic data) |
+| `test_imaging_utils.m` | em | Imaging utilities: adjustContrast, applyGaussian, applyMedian, computeFFT, lineProfile |
+| `test_em_gui_harness.m` | emgui | Headless emViewerGUI API tests: load, contrast, profile, rotate, EDS (12 tests) |
+| `test_eds_composite.m` | eds | EDS multi-channel composite: false-color blending, channel controls (10 tests) |
+| `test_calc_xrayneutron.m` | xrayneutron | X-ray/Neutron SLD, Q-conversion, and attenuation calculations |
+| `test_superconductor.m` | superconductor | London depth, critical fields, and Tc calculations |
+| `test_cif_parser.m` | cif | CIF parser and crystal cache: read, cache hit/miss, d-spacing |
 
 ## Test Data
 

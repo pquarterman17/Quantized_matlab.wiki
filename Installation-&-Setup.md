@@ -17,7 +17,7 @@
    setupToolbox
    ```
 
-This adds the toolbox root to your MATLAB path so that all `+parser`, `+utilities`, `+plotting`, `+styles`, and `+scripts` packages are available.
+This adds the toolbox root to your MATLAB path so that all `+parser`, `+utilities`, `+plotting`, `+styles`, `+scripts`, `+imaging`, and `+calc` packages are available.
 
 ## Setup Options
 
@@ -36,14 +36,21 @@ data = parser.importCSV('test_datasets/simple.csv');
 disp(data.labels)
 
 % Run all tests
-test_parsers
-test_importAuto
+runAllTests(Group="parser")   % fast parser smoke tests (~5 s)
+runAllTests                   % full test suite (~2 min)
 ```
 
-## Launching the GUI
+## Launching the GUIs
 
 ```matlab
-dataImportGUI
+DataPlotter        % interactive data browser, corrections, peak fitting, export
+emViewerGUI        % electron microscopy image viewer (TIFF/DM3/DM4/RAW)
+materialsCalcGUI   % materials calculator (13 tabs: units, crystal, XRD, SLD, ...)
+xrdConvertGUI      % standalone batch XRD file converter
 ```
 
-The GUI opens a `uifigure` window with file browser, plot preview, corrections panel, and export tools. See [[GUI Overview]] for details.
+`DataPlotter` opens a `uifigure` window with a file browser, plot preview, corrections panel, peak analysis window, and export tools. See [[GUI Overview]] for details.
+
+`emViewerGUI` supports contrast adjustment, filters, measurements, FFT, EDS composite mode, and multi-frame TIFF stacks. See [[EM Image Viewer Overview]] for details.
+
+`materialsCalcGUI` provides 13 calculation tabs covering unit conversions, crystal structure, X-ray/neutron SLD, superconductor parameters, and more. See [[Materials Calculator Overview]] for details.

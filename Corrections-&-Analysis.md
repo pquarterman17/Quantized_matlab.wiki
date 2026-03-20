@@ -1,13 +1,13 @@
 # Corrections & Analysis
 
-The Corrections panel in the GUI provides a non-destructive pipeline for cleaning up raw data before export. All corrections are applied in sequence and stored per-dataset.
+The Corrections panel in `DataPlotter` provides a non-destructive pipeline for cleaning up raw data before export. All corrections are applied in sequence and stored per-dataset.
 
 ## Correction Pipeline
 
 Corrections are applied in this order:
 
 ```
-Raw data → Trim → X offset → Y offset → BG subtract → Smooth → Normalize
+Raw data → Trim → X offset → Y offset → BG subtract → Smooth → Transform → Normalize
 ```
 
 Each step is independent. You can apply any combination.
@@ -29,20 +29,36 @@ Two modes:
 
 **One-click BG:** The "Set Active as BG" button uses the currently selected dataset as the background reference for all other datasets.
 
+**Polynomial background estimation** is also available programmatically via `utilities.estimateBackground`, which fits a polynomial to user-specified baseline regions and returns the estimated background curve for subtraction.
+
 ### Smoothing
 Moving-average or Gaussian kernel smoothing. Set the **Window** size (number of points). Uses mirror-padded edges to avoid boundary artifacts. No Signal Processing Toolbox required.
 
+### Transform / Derivative
+
+The **Transform** dropdown applies a mathematical operation to the (already smoothed) y-data. Five options:
+
+| Option | Description |
+|---|---|
+| **None** | No transform — display y-data as-is |
+| **dY/dX** | First numerical derivative; useful for finding inflection points and transition temperatures |
+| **d²Y/dX²** | Second numerical derivative; sharpens peak positions |
+| **∫Y dx** | Cumulative trapezoidal integral; useful for converting dM/dH → M(H) |
+| **dlog/dlog** | Logarithmic derivative d(log Y)/d(log X); slope gives the local power-law exponent |
+
+Transforms are computed by `utilities.derivative`, `utilities.cumulativeIntegral`, and `utilities.logDerivative` respectively. Optional pre-smoothing is available for noisy derivatives.
+
 ### Normalization
 Dropdown with options:
-- **None** -- no normalization
-- **Peak** -- divide by maximum value (peak = 1.0)
-- **Range** -- scale to [0, 1]
-- **Z-score** -- subtract mean, divide by standard deviation
-- **Area** -- normalize by integrated area (trapz)
+- **None** — no normalization
+- **Peak** — divide by maximum value (peak = 1.0)
+- **Range** — scale to [0, 1]
+- **Z-score** — subtract mean, divide by standard deviation
+- **Area** — normalize by integrated area (`trapz`); useful when comparing spectra with different acquisition times or beam currents
 
 ## Batch Operations
 
-- **Apply to All:** Copy the current dataset's correction parameters (offsets, BG, smoothing) to all loaded datasets
+- **Apply to All:** Copy the current dataset's correction parameters (offsets, BG, smoothing, transform, normalization) to all loaded datasets. When working with Excel files that contain multiple sheets, a sheet-selection dialog appears so you can choose which sheets the corrections apply to.
 - **Undo:** Revert the most recent correction (one level of undo per dataset)
 - **Reset:** Clear all corrections and return to raw data
 - **Show Raw:** Toggle overlay of the raw (uncorrected) data in a desaturated color behind the corrected curve
@@ -63,7 +79,8 @@ ds.bgSlope      % background slope
 ds.bgInt        % background intercept
 ds.xTrimMin     % x-axis trim minimum
 ds.xTrimMax     % x-axis trim maximum
+ds.axLims       % per-dataset axis limit strings (restored on dataset switch)
 ds.undoState    % snapshot for undo (corrData + all parameters)
 ```
 
-Switching between datasets restores each dataset's correction state.
+Switching between datasets restores each dataset's correction state, including axis zoom levels.

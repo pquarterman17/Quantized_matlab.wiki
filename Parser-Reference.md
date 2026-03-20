@@ -235,6 +235,83 @@ Extension determines polarization: `.datA`=`++`, `.datB`=`+-`, `.datC`=`-+`, `.d
 
 ---
 
+## importSIMS
+
+SIMS depth profile CSV files with paired or shared-depth column layouts.
+
+```matlab
+data = parser.importSIMS(filepath)
+```
+
+Auto-detects whether each element has its own depth column (paired layout) or all elements share a single depth column. When depth vectors differ, all concentration profiles are resampled onto a common depth grid via interpolation. The original per-element depth and concentration vectors are preserved in `data.metadata.parserSpecific.originalDepths` and `.originalConcentrations`.
+
+**Output:** `data.time` = depth grid (nm), `data.values` = [N×M] concentration matrix, `data.labels` = element names.
+
+---
+
+## importTIFF
+
+TIFF image importer supporting 8/16/32-bit grayscale and RGB images, multi-page stacks, and FEI/Thermo Fisher tag-34682 metadata.
+
+```matlab
+data = parser.importTIFF(filepath)
+```
+
+The pixel data is stored in `data.metadata.parserSpecific.imageData`:
+
+```matlab
+img = data.metadata.parserSpecific.imageData;
+img.pixels      % [H×W] or [H×W×3] numeric array
+img.pixelSize   % calibrated pixel size (NaN if unknown)
+img.pixelUnit   % unit string (e.g., 'nm', 'um')
+img.calibrated  % logical — true when FEI metadata was parsed
+img.nFrames     % number of frames (> 1 for multi-page TIFFs)
+```
+
+Multi-page TIFFs load all frames; `img.pixels` becomes [H×W×nFrames] in that case.
+
+---
+
+## importRawImage
+
+Headerless binary image importer. Dimensions must be specified explicitly — this parser is **not auto-dispatchable** via `importAuto`.
+
+```matlab
+data = parser.importRawImage(filepath, 'Width', 1024, 'Height', 768, 'BitDepth', 16)
+```
+
+**Required options:**
+
+| Name | Type | Description |
+|---|---|---|
+| `Width` | int | Image width in pixels |
+| `Height` | int | Image height in pixels |
+| `BitDepth` | int | Bits per pixel: `8`, `16`, or `32` |
+
+Pixel data is stored in `data.metadata.parserSpecific.imageData` using the same layout as `importTIFF`.
+
+---
+
+## importDM3
+
+Gatan DigitalMicrograph DM3/DM4 binary image parser. Reads the recursive tag tree, extracts pixel calibration, and preserves `ImageTags` metadata.
+
+```matlab
+data = parser.importDM3(filepath)
+```
+
+Handles both DM3 (v3) and DM4 (v4) files — auto-dispatched by `importAuto` from the `.dm3` / `.dm4` extension.
+
+```matlab
+img = data.metadata.parserSpecific.imageData;
+img.pixels      % [H×W] numeric array (calibrated intensity values)
+img.pixelSize   % calibrated pixel size
+img.pixelUnit   % unit string (e.g., 'nm')
+img.calibrated  % logical
+```
+
+---
+
 ## createDataStruct
 
 Low-level helper that validates and assembles the unified output struct. All parsers call this internally.

@@ -171,6 +171,41 @@ for i = 1:numel(results)
 end
 ```
 
+## scripts.quickPlot
+
+Auto-detect and plot one or more data files with type-aware defaults.
+
+```matlab
+% Single file — auto-detects data type, labels axes, picks scale
+scripts.quickPlot('scan.xrdml')
+
+% Overlay multiple files with normalization
+scripts.quickPlot({'vsm1.dat', 'vsm2.dat'}, 'Normalize', true)
+
+% Subplots layout with log Y
+scripts.quickPlot({'a.dat', 'b.dat'}, 'Layout', 'subplots', 'LogY', true)
+
+% Save to file
+scripts.quickPlot('refl.refl', 'SaveAs', 'reflectivity.pdf')
+```
+
+Type-aware defaults: XRD → 2θ/Intensity, Magnetometry → Field/Moment, Reflectometry → Q/R (log), SIMS → Depth/Concentration.
+
+**Options:**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `LogY` | logical | `false` | Use logarithmic Y scale |
+| `Normalize` | logical | `false` | Normalize all traces before plotting |
+| `SaveAs` | string | `''` | Save figure to this path (extension determines format) |
+| `Title` | string | `''` | Override figure title |
+| `XLabel` | string | auto | Override X-axis label |
+| `YLabel` | string | auto | Override Y-axis label |
+| `Layout` | string | `'overlay'` | `'overlay'` (all on one axes) or `'subplots'` (one per file) |
+| `Theme` | struct | `styles.default()` | Visual theme struct |
+
+---
+
 ## GUI Batch Export
 
 The GUI's **Batch Export All CSV** button exports every loaded dataset in one click. See [[CSV Export]] for details.

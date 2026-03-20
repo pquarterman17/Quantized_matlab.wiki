@@ -22,7 +22,7 @@ When `importAuto` encounters a `.dat` file, it tries parsers in order:
 | Format | Extension | Parser | Notes |
 |---|---|---|---|
 | Rigaku SmartLab | `.raw` | `importRigaku_raw` | Binary format; magic bytes `"FI"`. Reconstructs 2theta array from header |
-| PANalytical/Malvern | `.xrdml` | `importXRDML` | XML format. Multi-scan concatenation. Output in cps (default) or raw counts |
+| PANalytical/Malvern | `.xrdml` | `importXRDML` | XML format. 1D scan and 2D area-detector mode. Multi-scan concatenation. Output in cps (default) or raw counts. For 2D data, `data.metadata.parserSpecific.map2D` contains a `.Qx`/`.Qz` reciprocal-space grid (Å⁻¹) alongside angle-space axes |
 | Bruker D8 | `.brml` | `importBruker` | ZIP archive containing `RawData0.xml`. Multi-range support |
 | Bruker D8 (binary) | `.raw` | `importBruker` | Binary v3 format; magic `"RAW1.01"`. Distinguished from Rigaku by magic bytes |
 
@@ -31,6 +31,20 @@ When `importAuto` encounters a `.dat` file, it tries parsers in order:
 Both Rigaku and Bruker use `.raw` extension. `importAuto` reads the first bytes:
 - `"FI"` -> Rigaku SmartLab
 - `"RAW1.01"` -> Bruker v3
+
+### 2D area-detector output (importXRDML)
+
+When the XRDML file contains multi-frame area-detector data, `data.metadata.parserSpecific` gains:
+
+| Field | Description |
+|---|---|
+| `.is2D` | `true` for area-detector files; `false` for 1D scans |
+| `.map2D.intensity` | `[N x M]` matrix (N Omega frames x M detector pixels), cps or counts |
+| `.map2D.axis1` / `.axis1Name` / `.axis1Unit` | Scanned motor positions (e.g. Omega, deg) |
+| `.map2D.axis2` / `.axis2Name` / `.axis2Unit` | Detector strip positions (2Theta, deg) |
+| `.map2D.Qx`, `.map2D.Qz` | `[N x M]` reciprocal-space grids (Å⁻¹); present when wavelength is available in the file |
+
+`data.time` and `data.values` always contain the integrated 1D profile as a fallback.
 
 ## Neutron Reflectometry
 
@@ -48,6 +62,25 @@ Both Rigaku and Bruker use `.raw` extension. `importAuto` reads the first bytes:
 | `.datB` | `+-` | Spin-flip up-down |
 | `.datC` | `-+` | Spin-flip down-up |
 | `.datD` | `--` | Non-spin-flip down-down |
+
+## SIMS Depth Profiles
+
+| Format | Extension | Parser | Notes |
+|---|---|---|---|
+| SIMS depth profile | `.csv` | `importSIMS` | Paired or shared-depth column layout; per-element grid merging via interpolation. `data.time` = depth grid (nm); `data.values` = concentration matrix. Original per-element depth vectors preserved in `data.metadata.parserSpecific.originalDepths` |
+
+## Electron Microscopy
+
+| Format | Extension | Parser | Notes |
+|---|---|---|---|
+| TIFF images | `.tif`, `.tiff` | `importTIFF` | 8/16/32-bit grayscale or RGB; multi-page stacks; FEI/Thermo Fisher tag 34682 metadata parsed automatically |
+| Headerless binary images | `.raw` | `importRawImage` | Requires explicit `Width`, `Height`, `BitDepth` arguments -- not auto-dispatchable via `importAuto` |
+| Gatan DigitalMicrograph | `.dm3`, `.dm4` | `importDM3` | Recursive tagged binary format; pixel calibration extracted automatically; ImageTags metadata preserved in `data.metadata.parserSpecific` |
+
+Image data is returned in `data.metadata.parserSpecific.imageData` with fields:
+- `.pixels` -- `[H x W]` or `[H x W x 3]` numeric array
+- `.pixelSize`, `.pixelUnit` -- calibration (when available in file metadata)
+- `.calibrated` -- `true` if pixel size was read from the file
 
 ## Generic Formats
 

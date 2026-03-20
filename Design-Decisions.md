@@ -71,3 +71,23 @@ The GUI uses `fig.WindowButtonDownFcn` and `fig.WindowButtonMotionFcn` as perman
 `utilities.toOrigin` returns `true`/`false` rather than throwing on failure.
 
 **Why:** Origin availability is a runtime environment condition, not a programming error. Callers can pattern-match: `if ~ok, fallback; end`. This keeps batch scripts running even when Origin isn't installed.
+
+## Pseudo-Voigt Peak Shape
+
+`utilities.pseudoVoigt` provides an eta-weighted sum of Gaussian and Lorentzian profiles. The mixing parameter eta allows fitting peak shapes that are intermediate between the two limits.
+
+## No-Eval Rule
+
+The codebase never uses `eval()`, `evalc()`, or `feval()` with dynamically constructed strings. Dispatch tables (`containers.Map`, `switch/case`) and function handles are used instead. This eliminates code injection vectors.
+
+## Dual Registration
+
+Every parser must be registered in both `+parser/resolveParser.m` (extension dispatch table) and the `guiImport` section of `DataPlotter.m` (GUI import handler). Missing either registration is the most common integration bug.
+
+## Image Pipeline (emViewerGUI)
+
+EM images flow through three stages: `rawPixels` → `filteredPixels` (after processing) → `displayImg` ([0,1] after contrast mapping). This separation allows non-destructive processing with full undo support.
+
+## Materials Calculator Architecture
+
+Calculation functions are organized into domain-specific subpackages (`+calc/+crystal/`, `+calc/+electrical/`, etc.) with shared infrastructure (`constants.m`, `elementData.m`, `unitConvert.m`). The GUI is a thin presentation layer over these pure functions.
