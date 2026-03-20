@@ -26,6 +26,9 @@ runAllTests(Group="eds")                 % EDS multi-channel composite
 runAllTests(Group="xrayneutron")         % X-ray/Neutron calculation module
 runAllTests(Group="superconductor")      % superconductor calculation module
 runAllTests(Group="cif")                 % CIF parser and crystal cache
+runAllTests(Group="eels")                % EELS analysis utilities
+runAllTests(Group="diffindex")           % Diffraction pattern indexing
+runAllTests(Group="edsquant")            % EDS quantification
 ```
 
 ## Test Groups
@@ -43,6 +46,9 @@ runAllTests(Group="cif")                 % CIF parser and crystal cache
 | `xrayneutron` | `runAllTests(Group="xrayneutron")` | Fast | X-ray/Neutron calc module |
 | `superconductor` | `runAllTests(Group="superconductor")` | Fast | Superconductor calc module |
 | `cif` | `runAllTests(Group="cif")` | Fast | CIF parser and crystal cache |
+| `eels` | `runAllTests(Group="eels")` | Fast | EELS analysis utility tests |
+| `diffindex` | `runAllTests(Group="diffindex")` | Fast | Diffraction indexing tests |
+| `edsquant` | `runAllTests(Group="edsquant")` | Fast | EDS quantification tests |
 | `all` | `runAllTests` | ~2 min | Everything |
 
 ## Individual Suites
@@ -69,6 +75,9 @@ run tests/test_eds_composite         % EDS multi-channel composite mode (10 test
 run tests/test_calc_xrayneutron      % X-ray/Neutron calculation module
 run tests/test_superconductor        % superconductor calculation module
 run tests/test_cif_parser            % CIF parser and crystal cache
+run tests/test_eels                  % EELS utilities (synthetic data)
+run tests/test_diffraction_index     % Diffraction indexing (synthetic spots)
+run tests/test_eds_quantification    % EDS quantification (synthetic maps)
 ```
 
 ## Suite Reference
@@ -94,6 +103,9 @@ run tests/test_cif_parser            % CIF parser and crystal cache
 | `test_calc_xrayneutron.m` | xrayneutron | X-ray/Neutron SLD, Q-conversion, and attenuation calculations |
 | `test_superconductor.m` | superconductor | London depth, critical fields, and Tc calculations |
 | `test_cif_parser.m` | cif | CIF parser and crystal cache: read, cache hit/miss, d-spacing |
+| `test_eels.m` | eels | EELS background subtraction, edge table, thickness map, ZLP alignment, elemental map extraction |
+| `test_diffraction_index.m` | diffindex | Diffraction spot detection, phase matching, zone axis identification, ring overlay |
+| `test_eds_quantification.m` | edsquant | Cliff-Lorimer quantification, k-factor table, atomic%/weight% maps, composition profile |
 
 ## Test Data
 

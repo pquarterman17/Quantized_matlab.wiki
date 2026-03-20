@@ -338,6 +338,131 @@ All functions accept a plain 2D (grayscale) or 3D (RGB) numeric array and return
 
 ---
 
+### EELS Analysis
+
+emViewerGUI includes built-in EELS (Electron Energy Loss Spectroscopy) analysis capabilities for DM3/DM4 spectrum data.
+
+**Supported data types:**
+- 1D spectra (single energy-loss spectrum)
+- 3D spectrum images (spatial x spatial x energy datacube)
+
+**Features:**
+- Power-law and exponential background subtraction with user-defined pre-edge window
+- Core-loss edge identification from built-in database (~50 edges: C-K, N-K, O-K, Fe-L₂₃, Ti-L₂₃, etc.)
+- Elemental map extraction (integrate signal window with optional background subtraction)
+- Thickness mapping via log-ratio method (t/λ = ln(I_total/I_ZLP))
+- Zero-loss peak alignment (cross-correlation)
+
+<!-- screenshot: EELS spectrum with background fit and edge markers -->
+
+**GUI workflow:**
+1. Load a DM3/DM4 spectrum file
+2. Click **Enter EELS** in the EELS Spectrum panel
+3. Set pre-edge window and click **Fit Background**
+4. Toggle **Show Edges** to overlay known edge positions
+5. For spectrum images: set signal window and click **Extract Map**
+
+**Programmatic API:**
+```matlab
+api = emViewerGUI();
+api.loadImages({'eels_data.dm3'});
+api.enterEELS();
+api.eelsBackground([600 700]);         % fit background in 600-700 eV window
+api.eelsExtractMap([708 750], [600 700]); % extract Fe-L map with BG subtraction
+```
+
+**Utility functions (`+imaging/`):**
+| Function | Description |
+|----------|-------------|
+| `eelsEdgeTable` | Built-in table of ~50 EELS core-loss edges |
+| `eelsBackground` | Power-law/exponential background subtraction |
+| `eelsThicknessMap` | Log-ratio t/λ thickness mapping |
+| `eelsAlignZLP` | Zero-loss peak alignment |
+| `eelsExtractMap` | Elemental map from spectrum image |
+
+---
+
+### Diffraction Pattern Indexing
+
+Identify crystal phases from FFT or TEM diffraction patterns.
+
+**Features:**
+- Auto-detect bright spots in diffraction patterns
+- Manual spot selection (click mode)
+- Match measured d-spacings against built-in crystal database (~50 phases)
+- Zone axis identification
+- Ring overlay for matched phases
+- Supports FFT geometry and calibrated TEM diffraction (camera length)
+
+<!-- screenshot: Diffraction pattern with indexed spots and ring overlay -->
+
+**GUI workflow:**
+1. Display an FFT or diffraction image
+2. Open the **Diffraction** panel
+3. Click **Auto-detect Spots** or manually click spots
+4. Enter camera length (mm) and accelerating voltage (kV)
+5. Click **Match Phases** — results ranked by match score
+6. Click **Overlay Rings** to show calculated ring positions
+
+**Programmatic API:**
+```matlab
+api = emViewerGUI();
+api.loadImages({'diffraction.tif'});
+api.findDiffSpots();
+api.matchDiffraction();
+result = api.getDiffResults();
+fprintf('Top match: %s\n', result.candidates(1).phaseName);
+```
+
+**Utility functions:**
+| Function | Description |
+|----------|-------------|
+| `calcElectronWavelength` | Relativistic electron wavelength (kV → Å) |
+| `findDiffractionSpots` | Auto-detect spots with NMS filtering |
+| `indexDiffraction` | Phase matching + zone axis identification |
+
+---
+
+### EDS Quantification
+
+Quantitative composition analysis from EDS element maps using the Cliff-Lorimer method.
+
+**Features:**
+- Auto-detect element names from channel labels (e.g., "Fe_Ka.tif" → Fe)
+- Built-in k-factor table (47 elements, 200 kV, relative to Si)
+- Atomic% and weight% maps
+- Composition line profile along a user-drawn line
+- ROI composition (mean atomic% in a rectangular region)
+
+<!-- screenshot: EDS composition maps with quantification results -->
+
+**GUI workflow:**
+1. Enter EDS composite mode and load element maps
+2. Click **Assign Elements** to map channels to element symbols
+3. Click **Quantify (Cliff-Lorimer)** — computes atomic% and weight%
+4. Click **Composition Profile** and draw a line for concentration profiles
+5. Click **ROI Composition** and select a region for mean composition
+
+**Programmatic API:**
+```matlab
+api = emViewerGUI();
+api.loadImages({'Fe_Ka.tif', 'O_Ka.tif', 'Ti_Ka.tif'});
+api.enterEDS();
+api.edsAssignElements({'Fe', 'O', 'Ti'});
+api.edsQuantify();
+q = api.getEDSQuantification();
+% q.atomicPct, q.weightPct, q.elements
+```
+
+**Utility functions:**
+| Function | Description |
+|----------|-------------|
+| `cliffLorimer` | Cliff-Lorimer thin-film quantification |
+| `edsKFactorTable` | Built-in k-factors (47 elements, 200 kV) |
+| `edsCompositionProfile` | Composition line profile from atomic% maps |
+
+---
+
 ## Command-Line Import
 
 Import EM images directly without opening the GUI.
