@@ -29,6 +29,8 @@ runAllTests(Group="cif")                 % CIF parser and crystal cache
 runAllTests(Group="eels")                % EELS analysis utilities
 runAllTests(Group="diffindex")           % Diffraction pattern indexing
 runAllTests(Group="edsquant")            % EDS quantification
+runAllTests(Group="eels_adv")            % EELS advanced (Fourier-log, ELNES, KK)
+runAllTests(Group="diff_sim")            % Diffraction simulation, VDF, ZAF correction
 ```
 
 ## Test Groups
@@ -49,6 +51,8 @@ runAllTests(Group="edsquant")            % EDS quantification
 | `eels` | `runAllTests(Group="eels")` | Fast | EELS analysis utility tests |
 | `diffindex` | `runAllTests(Group="diffindex")` | Fast | Diffraction indexing tests |
 | `edsquant` | `runAllTests(Group="edsquant")` | Fast | EDS quantification tests |
+| `eels_adv` | `runAllTests(Group="eels_adv")` | Fast | EELS advanced (Fourier-log, ELNES, Kramers-Kronig) |
+| `diff_sim` | `runAllTests(Group="diff_sim")` | Fast | Diffraction simulation, VDF, ZAF correction |
 | `all` | `runAllTests` | ~2 min | Everything |
 
 ## Individual Suites
@@ -78,6 +82,8 @@ run tests/test_cif_parser            % CIF parser and crystal cache
 run tests/test_eels                  % EELS utilities (synthetic data)
 run tests/test_diffraction_index     % Diffraction indexing (synthetic spots)
 run tests/test_eds_quantification    % EDS quantification (synthetic maps)
+run tests/test_eels_advanced         % EELS advanced: deconvolution, ELNES, KK
+run tests/test_diffraction_sim       % Diffraction sim, VDF, ZAF correction
 ```
 
 ## Suite Reference
@@ -106,6 +112,8 @@ run tests/test_eds_quantification    % EDS quantification (synthetic maps)
 | `test_eels.m` | eels | EELS background subtraction, edge table, thickness map, ZLP alignment, elemental map extraction |
 | `test_diffraction_index.m` | diffindex | Diffraction spot detection, phase matching, zone axis identification, ring overlay |
 | `test_eds_quantification.m` | edsquant | Cliff-Lorimer quantification, k-factor table, atomic%/weight% maps, composition profile |
+| `test_eels_advanced.m` | eels_adv | EELS Fourier-log deconvolution, ELNES extraction, Kramers-Kronig analysis |
+| `test_diffraction_sim.m` | diff_sim | Kinematic diffraction simulation, virtual dark-field imaging, ZAF correction |
 
 ## Test Data
 

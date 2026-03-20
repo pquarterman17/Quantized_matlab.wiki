@@ -380,6 +380,37 @@ api.eelsExtractMap([708 750], [600 700]); % extract Fe-L map with BG subtraction
 | `eelsAlignZLP` | Zero-loss peak alignment |
 | `eelsExtractMap` | Elemental map from spectrum image |
 
+### Advanced EELS Analysis
+
+| Function | Description |
+|----------|-------------|
+| `eelsFourierLog` | Fourier-log deconvolution to remove plural scattering |
+| `eelsELNES` | Extract near-edge fine structure (ELNES) from core-loss edges |
+| `eelsKramersKronig` | Compute complex dielectric function via Kramers-Kronig transform |
+
+**Fourier-Log Deconvolution:**
+Removes plural (multiple) scattering from EELS spectra of thick specimens. Returns the single-scattering distribution and relative thickness t/lambda.
+```matlab
+[ssd, tOverLambda] = imaging.eelsFourierLog(E, spectrum, ZLPWindow=[-5 5]);
+```
+
+**ELNES Extraction:**
+Isolates the near-edge fine structure by subtracting background and normalizing to the edge jump.
+```matlab
+result = imaging.eelsELNES(E, spectrum, EdgeOnset=532, FitWindow=[480 525]);
+plot(result.relativeEnergy, result.intensity);
+```
+
+**Kramers-Kronig Analysis:**
+Computes the complex dielectric function (eps1, eps2) and optical conductivity from low-loss EELS.
+```matlab
+result = imaging.eelsKramersKronig(E, spectrum, AccVoltage=200);
+plot(result.energy, result.eps1, result.energy, result.eps2);
+```
+
+**Spectrum Image Navigator:**
+In EELS mode with a 3D spectrum image loaded, click "Navigate Pixel" to interactively click on the spatial image and view the spectrum at each pixel position.
+
 ---
 
 ### Diffraction Pattern Indexing
@@ -421,6 +452,19 @@ fprintf('Top match: %s\n', result.candidates(1).phaseName);
 | `findDiffractionSpots` | Auto-detect spots with NMS filtering |
 | `indexDiffraction` | Phase matching + zone axis identification |
 
+### Kinematic Diffraction Simulation
+Simulate the expected diffraction pattern for a known crystal structure and zone axis.
+```matlab
+result = imaging.simulateDiffraction('Silicon', ZoneAxis=[0 0 1], AccVoltage=200);
+imagesc(log10(result.image + 1)); colormap gray; axis image;
+```
+
+### Virtual Dark-Field Imaging
+Select a diffraction spot in the FFT and compute a virtual dark-field image showing regions with that periodicity.
+```matlab
+vdf = imaging.virtualDarkField(img, MaskCenter=[128 160], MaskRadius=10);
+```
+
 ---
 
 ### EDS Quantification
@@ -460,6 +504,17 @@ q = api.getEDSQuantification();
 | `cliffLorimer` | Cliff-Lorimer thin-film quantification |
 | `edsKFactorTable` | Built-in k-factors (47 elements, 200 kV) |
 | `edsCompositionProfile` | Composition line profile from atomic% maps |
+
+### ZAF Correction
+For thicker specimens, the Cliff-Lorimer method is extended with atomic number (Z), absorption (A), and fluorescence (F) corrections.
+```matlab
+result = imaging.zafCorrection(maps, elements, Thickness=100, TakeOffAngle=20);
+```
+
+| Function | Description |
+|----------|-------------|
+| `zafCorrection` | Iterative ZAF-corrected EDS quantification |
+| `massAbsorptionCoeff` | Mass absorption coefficient lookup for X-ray lines |
 
 ---
 
