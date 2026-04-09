@@ -17,7 +17,10 @@
 - [[Advanced Figure Builder]]
 
 **EM Image Viewer**
+- [[EM Image Viewer Overview]]
 - [[EM Image Viewer]]
+- [[Imaging Utilities]]
+- [[EDS Composite Mode]]
 
 **Materials Calculator**
 - [[Materials Calculator]]
