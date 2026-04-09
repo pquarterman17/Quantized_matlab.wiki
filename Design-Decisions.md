@@ -82,9 +82,9 @@ The codebase never uses `eval()`, `evalc()`, or `feval()` with dynamically const
 
 ## Dual Registration
 
-Every parser must be registered in both `+parser/resolveParser.m` (extension dispatch table) and the `guiImport` section of `DataPlotter.m` (GUI import handler). Missing either registration is the most common integration bug.
+Every parser must be registered in both `+parser/resolveParser.m` (extension dispatch table) and the `guiImport` section of `BosonPlotter.m` (GUI import handler). Missing either registration is the most common integration bug.
 
-## Image Pipeline (emViewerGUI)
+## Image Pipeline (FermiViewer)
 
 EM images flow through three stages: `rawPixels` → `filteredPixels` (after processing) → `displayImg` ([0,1] after contrast mapping). This separation allows non-destructive processing with full undo support.
 

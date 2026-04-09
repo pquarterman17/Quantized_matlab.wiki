@@ -34,9 +34,9 @@
 
 3. **Register in `+parser/resolveParser.m`:** Add an entry to the extension dispatch table in `resolveParser.m`. This is the single source-of-truth for the `importAuto` dispatch — do not edit `importAuto.m` directly.
 
-4. **Register in `DataPlotter.m`:** Add a `case` to the `switch ext` block in the `guiImport()` nested function inside `DataPlotter.m`. Also update the `uigetfile` filter list in `DataPlotter.m` if the new extension is not already covered.
+4. **Register in `BosonPlotter.m`:** Add a `case` to the `switch ext` block in the `guiImport()` nested function inside `BosonPlotter.m`. Also update the `uigetfile` filter list in `BosonPlotter.m` if the new extension is not already covered.
 
-5. **Add a parser badge** (optional): Update `getParserBadge()` in `DataPlotter.m` to return an appropriate badge (e.g., `[XRD]`, `[MAG]`, `[NR]`).
+5. **Add a parser badge** (optional): Update `getParserBadge()` in `BosonPlotter.m` to return an appropriate badge (e.g., `[XRD]`, `[MAG]`, `[NR]`).
 
 6. **Write a test:** Add a section to `test_parsers.m` with at least a basic import + struct validation.
 
@@ -69,9 +69,9 @@ The unified struct must have: `.time`, `.values`, `.labels`, `.units`, `.metadat
 Every new parser must be registered in **both** places — missing either is the #1 integration bug in this codebase:
 
 1. `+parser/resolveParser.m` — the extension dispatch table used by `importAuto`
-2. The `guiImport` section of `DataPlotter.m` — the GUI file import handler
+2. The `guiImport` section of `BosonPlotter.m` — the GUI file import handler
 
-Also update the `uigetfile` filter list in `DataPlotter.m` if file extension filters are present.
+Also update the `uigetfile` filter list in `BosonPlotter.m` if file extension filters are present.
 
 ### 3. test-after-implement
 
@@ -79,7 +79,7 @@ After implementing a feature or fixing a bug in a `.m` file, run the relevant te
 
 ```matlab
 runAllTests(Group="parser")    % after parser changes
-runAllTests(Group="gui")       % after DataPlotter changes
+runAllTests(Group="gui")       % after BosonPlotter changes
 runAllTests(Group="em")        % after imaging/EM changes
 ```
 

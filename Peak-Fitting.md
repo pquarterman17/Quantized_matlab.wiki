@@ -2,7 +2,7 @@
 
 <!-- screenshot: Peak Analysis window -->
 
-`DataPlotter` provides interactive peak detection and fitting, primarily designed for XRD Bragg peaks but usable for any peaked data. Peak analysis is split between the main corrections panel (where you interact with the plot) and a **dedicated Peak Analysis window** (`peakFig`) that holds the table, fitting controls, export buttons, and crystallography tools.
+`BosonPlotter` provides interactive peak detection and fitting, primarily designed for XRD Bragg peaks but usable for any peaked data. Peak analysis is split between the main corrections panel (where you interact with the plot) and a **dedicated Peak Analysis window** (`peakFig`) that holds the table, fitting controls, export buttons, and crystallography tools.
 
 ## Workflow
 

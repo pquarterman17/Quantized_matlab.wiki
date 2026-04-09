@@ -10,7 +10,7 @@
 - [[SIMS Guide]]
 - [[Neutron Data Guide]]
 
-**DataPlotter GUI**
+**BosonPlotter GUI**
 - [[GUI Overview]]
 - [[Corrections & Analysis]]
 - [[Peak Fitting]]

@@ -1,6 +1,6 @@
 # Corrections & Analysis
 
-The Corrections panel in `DataPlotter` provides a non-destructive pipeline for cleaning up raw data before export. All corrections are applied in sequence and stored per-dataset.
+The Corrections panel in `BosonPlotter` provides a non-destructive pipeline for cleaning up raw data before export. All corrections are applied in sequence and stored per-dataset.
 
 ## Correction Pipeline
 

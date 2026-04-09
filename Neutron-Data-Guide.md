@@ -69,7 +69,7 @@ Tab-delimited with named columns. Variants:
 
 ## GUI Features for Neutron Data
 
-When neutron data is loaded in `DataPlotter`:
+When neutron data is loaded in `BosonPlotter`:
 
 - **[NR] badge** appears in the dataset list
 - **Auto-selects R channel** and enables **log Y** scale

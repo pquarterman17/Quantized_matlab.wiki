@@ -29,7 +29,7 @@ origC = data.metadata.parserSpecific.originalConcentrations;  % cell array of or
 ```
 
 ## GUI Usage
-Load a SIMS CSV in DataPlotter. The correction style auto-detects as "SIMS Depth Profile".
+Load a SIMS CSV in BosonPlotter. The correction style auto-detects as "SIMS Depth Profile".
 
 ## Plotting
 ```matlab

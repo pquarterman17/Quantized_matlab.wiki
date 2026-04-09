@@ -1,11 +1,11 @@
 # GUI Overview
 
-<!-- screenshot: DataPlotter main window -->
+<!-- screenshot: BosonPlotter main window -->
 
-`DataPlotter` is the interactive frontend for the toolkit. It combines file browsing, data preview, corrections, peak analysis, figure building, and export into a single `uifigure` window.
+`BosonPlotter` is the interactive frontend for the toolkit. It combines file browsing, data preview, corrections, peak analysis, figure building, and export into a single `uifigure` window.
 
 ```matlab
-DataPlotter    % launch the interactive GUI
+BosonPlotter    % launch the interactive GUI
 ```
 
 ## Layout

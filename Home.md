@@ -11,8 +11,8 @@ A scientific data analysis toolbox for importing, processing, and visualizing ma
 ```matlab
 setupToolbox                                % add toolbox to MATLAB path (run once)
 data = parser.importAuto('sample.dat');     % auto-detect format and import
-DataPlotter                                  % interactive data GUI
-emViewerGUI                                  % electron microscopy image viewer
+BosonPlotter                                  % interactive data GUI
+FermiViewer                                  % electron microscopy image viewer
 materialsCalcGUI                             % materials calculator (13 tabs)
 ```
 

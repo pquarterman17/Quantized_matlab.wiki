@@ -1,6 +1,6 @@
 # Advanced Figure Builder
 
-The Figure Builder creates publication-ready multi-panel and specialty figures from loaded datasets. Access it from DataPlotter → Tools → **Figures...** button.
+The Figure Builder creates publication-ready multi-panel and specialty figures from loaded datasets. Access it from BosonPlotter → Tools → **Figures...** button.
 
 <!-- screenshot: Figure Builder dialog -->
 

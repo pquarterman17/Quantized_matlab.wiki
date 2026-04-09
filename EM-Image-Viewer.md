@@ -1,13 +1,13 @@
 # EM Image Viewer
 
-`emViewerGUI` is a standalone electron microscopy image viewer supporting TIFF (8/16/32-bit, multi-page stacks, FEI/Thermo Fisher metadata), headerless binary RAW, and Gatan DigitalMicrograph DM3/DM4 files. It runs as a self-contained `uifigure` with no external toolbox dependencies.
+`FermiViewer` is a standalone electron microscopy image viewer supporting TIFF (8/16/32-bit, multi-page stacks, FEI/Thermo Fisher metadata), headerless binary RAW, and Gatan DigitalMicrograph DM3/DM4 files. It runs as a self-contained `uifigure` with no external toolbox dependencies.
 
 ```matlab
-emViewerGUI                % launch interactively
-api = emViewerGUI();       % headless API for scripts and tests
+FermiViewer                % launch interactively
+api = FermiViewer();       % headless API for scripts and tests
 ```
 
-<!-- screenshot: emViewerGUI main window with a STEM-HAADF image loaded, scale bar visible, histogram panel open -->
+<!-- screenshot: FermiViewer main window with a STEM-HAADF image loaded, scale bar visible, histogram panel open -->
 
 ---
 
@@ -45,7 +45,7 @@ Undo snapshots capture `filteredPixels` before each destructive operation (cap 5
 ### Interactive launch
 
 ```matlab
-emViewerGUI
+FermiViewer
 ```
 
 Opens the full GUI window. Use **File > Open** or drag-and-drop files onto the window (R2023a+).
@@ -53,7 +53,7 @@ Opens the full GUI window. Use **File > Open** or drag-and-drop files onto the w
 ### Programmatic API
 
 ```matlab
-api = emViewerGUI();
+api = FermiViewer();
 
 % Load files
 api.loadImages({'sem_image.tif'});
@@ -110,7 +110,7 @@ All measurement tools are accessed from the **Measure** toolbar section. Selecti
 
 | Mode | `captureMode` value | How to use |
 |---|---|---|
-| Line profile | `'profile'` | Click start point, click end point. Intensity sampled via `interp2` along the line. Exports to a figure or DataPlotter. |
+| Line profile | `'profile'` | Click start point, click end point. Intensity sampled via `interp2` along the line. Exports to a figure or BosonPlotter. |
 | Distance | `'distance'` | Click two points. Returns Euclidean distance in calibrated units. |
 | Angle | `'angle'` | Three clicks: vertex, arm 1 end, arm 2 end. |
 | Polyline | `'polyline'` | Click to add vertices; double-click to finish. `SelectionType == 'open'` check prevents duplicate point on double-click. |
@@ -172,7 +172,7 @@ Undo after a rotation on a non-square image triggers a full axes rebuild (not ju
 | 3D surface view | Height-map rendering of pixel intensities as a 3D surface |
 | Batch measurement | Apply the same line profile coordinates to every loaded image |
 | Measurement statistics | Aggregate histogram and summary statistics across all measurements |
-| Export profile to DataPlotter | Send a line profile dataset directly to the DataPlotter GUI |
+| Export profile to BosonPlotter | Send a line profile dataset directly to the BosonPlotter GUI |
 
 ---
 
@@ -183,7 +183,7 @@ EDS mode blends multiple single-element maps into a false-color RGB composite. E
 <!-- screenshot: EDS composite overlay with Fe (red), O (green), Si (blue) channels -->
 
 ```matlab
-api = emViewerGUI();
+api = FermiViewer();
 
 % Load element maps (one file per element)
 api.loadImages({'Fe_Ka.tif', 'O_Ka.tif', 'Si_Ka.tif'});
@@ -340,7 +340,7 @@ All functions accept a plain 2D (grayscale) or 3D (RGB) numeric array and return
 
 ### EELS Analysis
 
-emViewerGUI includes built-in EELS (Electron Energy Loss Spectroscopy) analysis capabilities for DM3/DM4 spectrum data.
+FermiViewer includes built-in EELS (Electron Energy Loss Spectroscopy) analysis capabilities for DM3/DM4 spectrum data.
 
 **Supported data types:**
 - 1D spectra (single energy-loss spectrum)
@@ -364,7 +364,7 @@ emViewerGUI includes built-in EELS (Electron Energy Loss Spectroscopy) analysis 
 
 **Programmatic API:**
 ```matlab
-api = emViewerGUI();
+api = FermiViewer();
 api.loadImages({'eels_data.dm3'});
 api.enterEELS();
 api.eelsBackground([600 700]);         % fit background in 600-700 eV window
@@ -437,7 +437,7 @@ Identify crystal phases from FFT or TEM diffraction patterns.
 
 **Programmatic API:**
 ```matlab
-api = emViewerGUI();
+api = FermiViewer();
 api.loadImages({'diffraction.tif'});
 api.findDiffSpots();
 api.matchDiffraction();
@@ -489,7 +489,7 @@ Quantitative composition analysis from EDS element maps using the Cliff-Lorimer 
 
 **Programmatic API:**
 ```matlab
-api = emViewerGUI();
+api = FermiViewer();
 api.loadImages({'Fe_Ka.tif', 'O_Ka.tif', 'Ti_Ka.tif'});
 api.enterEDS();
 api.edsAssignElements({'Fe', 'O', 'Ti'});
@@ -591,7 +591,7 @@ All three parsers return the [[Unified Data Struct]] with an extended `metadata.
 
 ```matlab
 runAllTests(Group="em")       % EM parser + imaging utilities (no GUI, fast)
-runAllTests(Group="emgui")    % headless emViewerGUI API tests (requires display)
+runAllTests(Group="emgui")    % headless FermiViewer API tests (requires display)
 runAllTests(Group="eds")      % EDS multi-channel composite (10 tests)
 ```
 
@@ -611,4 +611,4 @@ run tests/test_eds_composite    % enterEDS, setEDSChannel, getEDSComposite, exit
 - [[Parser Reference]] — `importTIFF`, `importDM3`, `importRawImage` detailed options
 - [[Unified Data Struct]] — field layout shared by all parsers
 - [[Supported File Formats]] — full format table
-- [[GUI Overview]] — DataPlotter GUI (for spectroscopy and diffraction data)
+- [[GUI Overview]] — BosonPlotter GUI (for spectroscopy and diffraction data)
