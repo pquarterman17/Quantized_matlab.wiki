@@ -23,7 +23,7 @@ materialsCalcGUI                             % materials calculator (13 tabs)
 - [[Supported File Formats]]
 
 ### Data Import
-- [[Auto-Detection (importAuto)|Auto-Detection]]
+- [[Auto-Detection|Auto-Detection (importAuto)]]
 - [[Parser Reference]]
 - [[Unified Data Struct]]
 
@@ -39,7 +39,7 @@ materialsCalcGUI                             % materials calculator (13 tabs)
 - [[EDS Composite Mode]]
 
 ### Materials Calculator
-- [[Materials Calculator Overview]]
+- [[Materials Calculator]]
 
 ### Specialized Guides
 - [[SIMS Guide]]

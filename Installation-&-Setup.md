@@ -53,4 +53,4 @@ xrdConvertGUI      % standalone batch XRD file converter
 
 `FermiViewer` supports contrast adjustment, filters, measurements, FFT, EDS composite mode, and multi-frame TIFF stacks. See [[EM Image Viewer Overview]] for details.
 
-`materialsCalcGUI` provides 13 calculation tabs covering unit conversions, crystal structure, X-ray/neutron SLD, superconductor parameters, and more. See [[Materials Calculator Overview]] for details.
+`materialsCalcGUI` provides 13 calculation tabs covering unit conversions, crystal structure, X-ray/neutron SLD, superconductor parameters, and more. See [[Materials Calculator]] for details.
